@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  simplemem:
+    build: .
+    container_name: simplemem-server
+    restart: always
+    ports:
+      - "8100:8100"
+    volumes:
+      - simplemem_data:/app/simplemem_data
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - LLM_MODEL=${LLM_MODEL}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL}
+      - EMBEDDING_DIM=${EMBEDDING_DIM}
+      - EMBEDDING_BINDING_HOST=${EMBEDDING_BINDING_HOST}
+      - EMBEDDING_BINDING_API_KEY=${EMBEDDING_BINDING_API_KEY}
+      - SIMPLEMEM_DB_PATH=/app/simplemem_data
+      - SIMPLEMEM_PORT=8100
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8100/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  simplemem_data:
